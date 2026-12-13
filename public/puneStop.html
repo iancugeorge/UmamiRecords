@@ -1,6 +1,6 @@
 <!doctype html><html lang="ro"><head><meta name="robots" content="noindex, nofollow"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>allx — Pune Stop</title>
 <style>
-*{box-sizing:border-box;touch-action:manipulation;user-select:none}body{margin:0;overflow:hidden;background:#050209;color:#faf7ff;font:500 15px Arial,sans-serif}button,select{font:inherit;color:inherit;background:transparent;border:none;cursor:pointer;padding:0;transition:color .18s,background .18s}option{color:white;background:#140b1d}button:hover,select:hover{color:#dec0ff}button:active{opacity:.7}button:focus-visible,select:focus-visible{outline:2px solid #cea7ff;outline-offset:3px}button:disabled{opacity:.6}svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}#screen,#home,#photo{position:fixed;inset:0;width:100%;height:100%}#photo{background-image:url(/puneStop-assets/argint.jpg);background-size:cover;background-position:68% 32%}#screen{touch-action:none}#home{background:linear-gradient(0deg,#050207d9,transparent 46%),linear-gradient(90deg,#03010680,transparent 66%)}
+*{box-sizing:border-box;touch-action:manipulation;user-select:none}body{margin:0;overflow:hidden;background:#050209;color:#faf7ff;font:500 15px Arial,sans-serif}button,select{font:inherit;color:inherit;background:transparent;border:none;cursor:pointer;padding:0;transition:color .18s,background .18s}option{color:white;background:#140b1d}button:hover,select:hover{color:#dec0ff}button:active{opacity:.7}button:focus-visible,select:focus-visible{outline:2px solid #cea7ff;outline-offset:3px}button:disabled{opacity:.6}svg{display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}#screen,#home,#photo{position:fixed;inset:0;width:100%;height:100%}#photo{background-image:url(/puneStop-assets/cover1.jpg);background-size:cover;background-position:68% 32%}#screen{touch-action:none}#home{background:linear-gradient(0deg,#050207d9,transparent 46%),linear-gradient(90deg,#03010680,transparent 66%)}
 nav,#top,.row,#bottom,#opts,#pick{display:flex;align-items:center}nav,#top{position:absolute;left:6vw;right:5vw;top:5vh;justify-content:space-between}
 .brand{height:auto;width:clamp(94px,10vw,170px);fill:currentColor;stroke:none}.round{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;border:1px solid #ffffff50;background:#0d061960;font-size:19px}
 main{position:absolute;left:6vw;bottom:9vh;width:min(42vw,650px)}h1{font:normal min(16.4vw,25vh)/.83 Impact,Haettenschweiler,'Arial Narrow',sans-serif;letter-spacing:-.035em;margin:0 0 6vh -.035em;transform:scaleX(.82);transform-origin:left;display:flex;flex-direction:column;width:max-content;white-space:nowrap}h1 em{font:italic 400 .96em/.8 'Times New Roman',serif;color:#d3afff;letter-spacing:-.075em;transform:translateX(.13em) scaleX(1.05);transform-origin:left}
@@ -172,8 +172,8 @@ button:focus-visible,select:focus-visible{outline:2px solid var(--key);outline-o
 #dock #bottom{left:calc(16% + 15px);width:65%}
 }
 
-</style><style>#film{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none} @media(max-aspect-ratio:1/1){#film{object-position:58% center}}#previewSound.blocked{width:auto;border-radius:32px;padding:0 12px;font-size:13px}</style></head><body>
-<div id="photo"><video id="film" muted autoplay playsinline loop preload="metadata" poster="/puneStop-assets/argint.jpg" src="/puneStop-assets/argint.mp4"></video></div><canvas id="screen"></canvas>
+</style><style>#previewSound.blocked{width:auto;border-radius:32px;padding:0 12px;font-size:13px}</style></head><body>
+<div id="photo"></div><canvas id="screen"></canvas>
 <div id="home"><nav><img class="brand" src="/puneStop-assets/allx.svg" alt="ALLX"><button id="help" class="round" aria-label="Comenzi">?</button></nav>
 <main><h1>PUNE <em>STOP</em></h1><div id="title" hidden></div><div id="pick"></div><div id="opts"><select id="difficulty" aria-label="Dificultate"><option>Ușor</option><option selected>Lejer</option><option>Normal</option><option>Expert</option><option>Master</option></select><select id="section" aria-label="Pasaj"><option>Integral</option><option>Intro</option><option>Strofa 1</option><option>Refren 1</option><option>Strofa 2</option><option>Refren 2</option><option>Outro</option></select><span id="count"></span></div>
 <div id="result" hidden></div><div class="row"><button id="play">▶　Joacă</button><button id="previewSound" aria-label="Fragment audio" class="round">▷</button><button id="story">Salvează scorul ↓</button><button id="back" hidden>Meniu</button></div><span id="err" hidden></span></main>
@@ -270,10 +270,10 @@ $('sheet').onclick=e=>{if(e.target===$('sheet'))$('sheet').hidden=true}
 
 
 function loadNotes(start){notes=arrange().filter(a=>a.t>=start);if(live)track=part(Math.max(start,from));light()}
-const film=$('film'),sample=new Audio('/puneStop-assets/master.mp3?v=2'),sound=$('previewSound')
-film.muted=true
+const sample=new Audio('/puneStop-assets/master.mp3?v=2'),sound=$('previewSound')
+
 sample.loop=true
-let wantsMusic=true,lastSync=-1000
+let wantsMusic=true
 function soundUI(){
  const quiet=sample.paused
  sound.classList.toggle('blocked',quiet)
@@ -283,7 +283,7 @@ function soundUI(){
 function music(){
  if(state!=='menu'||!wantsMusic||document.hidden)return
  sample.play().catch(soundUI)
- film.play().catch(()=>{})
+
 }
 sample.onplaying=sample.onpause=soundUI
 sound.onclick=()=>{wantsMusic=sample.paused;if(wantsMusic)music();else sample.pause();soundUI()}
@@ -292,16 +292,6 @@ function unlock(e){
 }
 document.addEventListener('click',unlock)
 document.addEventListener('keydown',e=>{if(e.key!==' '&&e.key!=='Enter')unlock(e)})
-function movie(now){
- if(document.hidden||now-lastSync<300)return
- lastSync=now
- const playing=state==='play'
- const pos=playing?clock()+offset:sample.currentTime
- const wait=playing&&pos<stopAt
- if(state!=='menu'&&!playing||wait){if(!film.paused)film.pause();return}
- if(film.readyState>=1&&!film.seeking&&(playing||!sample.paused)&&Math.abs(film.currentTime-pos)>.22)film.currentTime=Math.max(0,pos)
- if(film.paused&&!film.error)film.play().catch(()=>{})
-}
 soundUI();music()
 function show(play){$('previewSound').hidden=state!=='menu';$('home').classList.toggle('final',state==='end');$('home').hidden=play;$('top').hidden=$('dock').hidden=!play;gesture=null;beatCount=-1;tray(false);$('play').hidden=state==='end';$('back').hidden=state!=='pause'&&state!=='end';$('opts').hidden=state==='pause'||state==='end';$('pick').hidden=state==='pause'||state==='end';$('title').hidden=state!=='pause'&&state!=='end'}
 async function prepare(){
@@ -327,10 +317,10 @@ loadNotes(pos-(resume?0:.042));mix()
 let lead=resume?3:4;zero=ctx.currentTime+lead*B+.09-pos
 for(let i=0;i<4;i++){let s=ctx.createBufferSource();s.buffer=buffers[i];s.connect(gains[i]);let cut=Math.max(0,pos-.07);s.start(zero+cut,Math.max(0,cut+delay[i]),to-cut);sources.push(s)}
 for(let i=lead;i>0;i--){let a=ctx.createOscillator(),gain=ctx.createGain(),t=zero+pos-i*B;a.frequency.value=i===lead?1120:800;a.connect(gain);gain.connect(ctx.destination);gain.gain.setValueAtTime(.105,t);gain.gain.exponentialRampToValueAtTime(.0001,t+.055);a.start(t);a.stop(t+.06);sources.push(a)}
-stopAt=pos;if(film.readyState>=1)film.currentTime=pos;state='play';show(true);update()}
+stopAt=pos;state='play';show(true);update()}
 async function start(){
 if(state==='loading'||state==='play'||state==='end')return
-sample.pause();film.pause();let resume=state==='pause';state='loading';$('previewSound').hidden=true;$('play').disabled=true
+sample.pause();let resume=state==='pause';state='loading';$('previewSound').hidden=true;$('play').disabled=true
 try{$('err').hidden=true;options();await prepare();if(document.hidden){$('play').disabled=false;state=resume?'pause':'menu';$('play').textContent=resume?'Continuă':'Începe';return}schedule(resume?stopAt:from,resume)}
 catch(e){state='menu';$('play').textContent='Reîncearcă';$('err').hidden=false;$('err').textContent=e.message}
 $('play').disabled=false;$('previewSound').hidden=state!=='menu'}
@@ -502,7 +492,7 @@ cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=e=>{
 cv.oncontextmenu=e=>e.preventDefault()
 window.onpagehide=()=>{pause();clearAudio()}
 
-document.onvisibilitychange=()=>{if(document.hidden){pause();sample.pause();film.pause()}else music()};window.onblur=pause
+document.onvisibilitychange=()=>{if(document.hidden){pause();sample.pause();}else music()};window.onblur=pause
 function fmt(t){return Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0')}
 let portrait,mobile,compact,lastOrientation
 const coarse=()=>window.matchMedia?.('(pointer:coarse)').matches||false
@@ -591,7 +581,7 @@ strip.onpointerup=e=>{
 strip.onpointercancel=strip.onlostpointercapture=e=>{if(gesture?.id===e.pointerId)gesture=null}
 
 function draw(now){
-movie(now)
+
 depth(now)
 requestAnimationFrame(draw)
 let play=state==='play',t=play?clock(performance.now()+7):now/1000
