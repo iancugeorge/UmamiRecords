@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "prebuild": "node media/assemble.cjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint"
